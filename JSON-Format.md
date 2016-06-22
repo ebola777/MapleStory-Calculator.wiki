@@ -4,6 +4,7 @@
 
 - [Basic Stats](#basic-stats)
 - [Player](#player)
+- [Monster](#monster)
 - [Alternates](#alternates)
 
 ## Basic Stats
@@ -173,6 +174,13 @@ Write the set effects here. It's an object containing set names, for each set na
 - `title`: The stats given by title.
 - `monster_familiar`: The stats given by monster familiar.
 - `bits`: The stats given by bits.
+
+## Monster
+
+- `type`: Either `normal`, `boss`.
+- `ability.hp`: Monster HP. Search online to find out.
+- `ability.defense`: Monster defense. Search online to find out.
+- `ability.resistance`: Monster resistance. If you are not sure about what it is, write `0`.
 
 ## Alternates
 
