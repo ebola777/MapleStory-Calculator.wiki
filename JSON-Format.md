@@ -17,7 +17,7 @@ These stats are very common and will be used everywhere, if they are shown in th
 - `attack_pct`: Attack percentage bonus.
 - `damage_pct`: Damage percentage bonus.
 - `boss_damage_pct`: Boss damage percentage bonus.
-- `ignore_defense_pct`: Ignore defense percentage bonus. If the equip has no this bonus stat, simply write `0`, but if there are multiple lines of potential, include them in an array, e.g. I have 3 lines of ignore DEF 30, 40, 40, write `[30, 40, 40]`, the order doesn't matter.
+- `ignore_defense_pct`: Ignore defense percentage bonus. Sometimes called ignore PDR. If the equip has no this bonus stat, simply write `0`, but if there are multiple lines of potential, include them in an array, e.g. I have 3 lines of ignore DEF 30, 40, 40, write `[30, 40, 40]`, the order doesn't matter.
 - `critical_rate`: Critical rate bonus.
 - `min_critical_damage`: Min critical damage percentage bonus.
 - `max_critical_damage`: Max critical damage percentage bonus.
@@ -179,7 +179,7 @@ Write the set effects here. It's an object containing set names, for each set na
 
 - `type`: Either `normal`, `boss`.
 - `ability.hp`: Monster HP. Search online to find out.
-- `ability.defense`: Monster defense. Search online to find out.
+- `ability.defense`: Monster defense. Sometimes called PDR. Search online to find out.
 - `ability.resistance`: Monster resistance. If you are not sure about what it is, write `0`.
 
 ## Alternates
