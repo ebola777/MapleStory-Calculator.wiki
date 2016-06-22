@@ -242,7 +242,7 @@ Same as [player set effect](#set-effect-set)
 
 #### Scroll (`scroll`)
 
-Write the scroll stats bonus here. It's an object containing scroll names, for each scroll name, write the bonus stat it gives. For example, in the following example, the scroll for gloves for ATT 100% gives attack bonus 1:
+Write the scroll bonus stats here. It's an object containing scroll names, for each scroll name, write the bonus stat it gives. For example, in the following example, the scroll for gloves for ATT 100% gives attack bonus 1:
 
 ```
 "Scroll for Gloves for ATT 100%": {
