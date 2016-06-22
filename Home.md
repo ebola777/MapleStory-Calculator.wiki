@@ -9,7 +9,7 @@ MapleStory Calculator calculates the best equipment set for the player. It is wr
 1. Download [Anaconda](https://www.continuum.io/downloads) for your operating system and install.
 2. Clone this repository by downloading zip file.
 ![1-clone](https://raw.githubusercontent.com/ebola777/MapleStory-Calculator/master/tutorials/1-clone.png)
-3. Extract the downloaded zip file to your home directory.
+3. Extract the downloaded zip file to your home directory (the directory first seen when opening Jupyter Notebook).
 4. Open Jupyter Notebook and select the extracted folder.
 ![2-open_jupyter_and_select](https://raw.githubusercontent.com/ebola777/MapleStory-Calculator/master/tutorials/2-open_jupyter_and_select.png)
 5. Click `maplestory_calculator.ipynb`.
