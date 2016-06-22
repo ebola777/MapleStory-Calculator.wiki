@@ -1,5 +1,11 @@
 # JSON Format
 
+## Portals
+
+- [Basic Stats](#basic-stats)
+- [Player](#player)
+- [Alternates](#alternates)
+
 ## Basic Stats
 
 These stats are very common and will be used everywhere, if they are shown in the following sections after this one, I will omit the explanations.
@@ -10,12 +16,14 @@ These stats are very common and will be used everywhere, if they are shown in th
 - `attack_pct`: Attack percentage bonus.
 - `damage_pct`: Damage percentage bonus.
 - `boss_damage_pct`: Boss damage percentage bonus.
-- `ignore_defense_pct`: Ignore defense percentage bonus.
+- `ignore_defense_pct`: Ignore defense percentage bonus. If the equip has no this bonus stat, simply write `0`, but if there are multiple lines of potential, include them in an array, e.g. I have 3 lines of ignore DEF 30, 40, 40, write `[30, 40, 40]`, the order doesn't matter.
 - `critical_rate`: Critical rate bonus.
 - `min_critical_damage`: Min critical damage percentage bonus.
 - `max_critical_damage`: Max critical damage percentage bonus.
 
 ## Player
+
+The player JSON file contains everything about the player: abilities, equipment set, skill, and other things.
 
 ### Info (`info`)
 
@@ -165,6 +173,82 @@ Write the set effects here. It's an object containing set names, for each set na
 - `title`: The stats given by title.
 - `monster_familiar`: The stats given by monster familiar.
 - `bits`: The stats given by bits.
+
+## Alternates
+
+The alternates JSON file contains everything about alternate equipment.
+
+### Info (`info`)
+
+This section is for displaying, it doesn't affect the calculation.
+
+- `description`: Write neat description about this file.
+
+### Equipment Alternates (`equipment_alternates`)
+
+It is different from the player file `equipment`, for every equipment category, include an array of alternate equipment. There is no limitation of how many equipment you can include, e.g. if the equipment has 4 slots available, you can include any number of alternate equipment, including 0. For example, the following two alternate equipment are both valid:
+
+```
+"ring": [
+    {
+        "name": "Ring 1",
+        ...
+    }
+]
+```
+
+```
+"ring": [
+    {
+        "name": "Ring 1",
+        ...
+    },
+    {
+        "name": "Ring 2",
+        ...
+    },
+    {
+        "name": "Ring 3",
+        ...
+    },
+    {
+        "name": "Ring 4",
+        ...
+    },
+    {
+        "name": "Ring 5",
+        ...
+    }
+]
+```
+
+Properties:
+
+- `name`: Equipment name.
+- `type`: (Only available in `clothes`) Either `top` or `overall`.
+- `category`: Either `weapon`, `armor`, `accessory`, if you don't know what it is, write `accessory`, e.g. heart.
+- `superior`: Whether or not the equip is superior, e.g. `true` for Tyrant equips.
+- `required_level`: Required level to equip.
+- `set`: The equip set name, e.g. `Boss Accessory Set`, `Root Abyss Set`, ..., if specifying, need to also specify the abilities of the set. Otherwise, omit this property or set the value to `null`.
+- `upgrades_available`: The number of upgrades available, i.e. how many scrolls can you used on it. Used for checking if the number of upgrades used are valid.
+- `enchants_available`: The number of enchants available, i.e. the number of stars displayed on top of the equip window. Used for checking if the number of enchants used are valid.
+- `scroll_available`: The scroll name used for upgrading, if specifying, need to also specify the abilities of the scroll.
+- `upgrades_use`: The number of upgrades used, cannot be larger than `upgrades_available`.
+- `enchants_use`: The number of enchants used, cannot be larger than `enchants_available`.
+
+#### Set Effect (`set`)
+
+Same as [player set effect](#set-effect-set)
+
+#### Scroll (`scroll`)
+
+Write the scroll stats bonus here. It's an object containing scroll names, for each scroll name, write the bonus stat it gives. For example, in the following example, the scroll for gloves for ATT 100% gives attack bonus 1:
+
+```
+"Scroll for Gloves for ATT 100%": {
+    "attack": 1
+}
+```
 
 ---
 
