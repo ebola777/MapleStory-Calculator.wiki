@@ -40,7 +40,7 @@ This section is for displaying, it doesn't affect the calculation.
 
 - `primary_stat`: Base primary stat, the first value in the parentheses.
 - `secondary_stat`: Base secondary stat, the first value in the parentheses.
-- `critical_rate`: Base critical rate, 5% for everyone (Just type 5, don't include "%" though).
+- `critical_rate`: Base critical rate, 5% for everyone (Just write `5`, don't include "%" though).
 - `min_critical_damage`: Base min critical damage, 20% for everyone (I'm not sure about this).
 - `max_critical_damage`: Base max critical damage, 50% for everyone (I'm not sure about this).
 
@@ -51,15 +51,15 @@ This section is for displaying, it doesn't affect the calculation.
 
 #### Inner Ability (`inner_ability`)
 
-- `damage_conversion`: Damage conversion from other stats, sorry I'm not too sure about what it is, it's shown in the formula from StrategyWiki, so I just include this in case it's really used.
+- `damage_conversion`: Damage conversion from other stats, sorry I'm not too sure about what it is, it's shown in the formula from StrategyWiki, so I just include this in case it's really used. If you are not sure too, just write `0`.
 
 #### Character Card (`character_card`)
 
-- `bonus_damage`: Bonus damage per level from character cards. I'm also not too sure whether if I use it correctly in the calculator.
+- `bonus_damage`: Bonus damage per level from character cards. I'm also not too sure whether if I use it correctly in the calculator. Write `0` if you are not sure what it is.
 
 #### Hyper Stat (`hyper_stat`)
 
-Refer to "Basic Stats" section for more details.
+Refer to [Basic Stats](#basic-stats) section for more details.
 
 #### Trait (`trait`)
 
