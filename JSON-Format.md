@@ -137,7 +137,7 @@ If I don't have any pets, write an empty array (since pet has 3 slots available)
 
 ### Set Effect (`set`)
 
-Write the set effects here. It's an object containing set names, for each set name, write the number of equips you wear and the according set effect. For example, the following superior Gollux set gives you 35 attack bonus when you wear 3 superior Gollux equips.
+Write the set effects here. It's an object containing set names, for each set name, write the number of equips you wear and the according set effect. For example, the following "Superior Gollux Set" gives you 35 attack bonus when you wear 3 superior Gollux equips.
 
 ```
 "Superior Gollux Set": {
@@ -242,7 +242,7 @@ Same as [player set effect](#set-effect-set)
 
 #### Scroll (`scroll`)
 
-Write the scroll bonus stats here. It's an object containing scroll names, for each scroll name, write the bonus stat it gives. For example, in the following example, the scroll for gloves for ATT 100% gives attack bonus 1:
+Write the scroll bonus stats here. It's an object containing scroll names, for each scroll name, write the bonus stat it gives. For example, in the following example, "Scroll for Gloves for ATT 100%" gives attack bonus 1:
 
 ```
 "Scroll for Gloves for ATT 100%": {
