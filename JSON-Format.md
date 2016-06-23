@@ -6,6 +6,7 @@
 - [Player](#player)
 - [Monster](#monster)
 - [Alternates](#alternates)
+- [JSON Files Explanation](#json-files-explanation)
 
 ## Basic Stats
 
