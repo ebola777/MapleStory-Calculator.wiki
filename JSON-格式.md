@@ -368,7 +368,7 @@ JSON 關鍵字:
 | primary_stat                    | 主屬                           |
 | secondary_stat                  | 副屬                           |
 | attack                          | 攻擊力                         |
-| stat_value                      | 屬性力 = 4*主屬+1*副屬         |
+| stat_value                      | 屬性力 = 4x主屬+1x副屬         |
 | total_damage_pct                | 總傷害%                        |
 | final_damage_boost              | 最終傷害提升                   |
 | boss_damage_pct                 | BOSS傷害%                      |
