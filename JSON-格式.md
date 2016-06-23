@@ -47,7 +47,7 @@
 
 #### 武器 (`weapon`)
 
-- `multiplier`: 武器參數，可以 google 找找看，每個武器類型都有不同的數值。
+- `multiplier`: 武器係數，可以 google 找找看，每個武器類型都有不同的數值。
 - `attack_speed`: 武器攻擊速度，你可以用戰鬥分析系統找出這個數值。有些技能會有固定的攻擊速度。
 
 #### 內在潛能 (`inner_ability`)
