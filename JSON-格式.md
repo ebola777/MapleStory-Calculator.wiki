@@ -6,6 +6,7 @@
 - [玩家](#玩家-player)
 - [怪物](#怪物-monster)
 - [替換裝備](#替換裝備-alternates)
+- [中英對照表](#中英對照表)
 
 ## 基礎數值
 
@@ -19,56 +20,56 @@
 - `boss_damage_pct`: 增加的BOSS傷害%。
 - `ignore_defense_pct`: 增加的無視防禦%。如果裝備沒有這個數值，直接寫 `0`，但如果有多行的數值，將他們包含在一個陣列裡，例如我有 3 個無視防禦 30, 40, 40，寫 `[30, 40, 40]`，其中順序沒有關係。
 - `critical_rate`: 增加的爆擊率。
-- `min_critical_damage`: 增加的最小爆擊傷害率。
-- `max_critical_damage`: 增加的最大爆擊傷害率。
+- `min_critical_damage`: 增加的最小爆擊傷害。
+- `max_critical_damage`: 增加的最大爆擊傷害。
 
 ## 玩家 (player)
 
 玩家 JSON 檔案包含了玩家的各式資訊: 能力值、裝備、技能等。
 
-### Info (`info`)
+### 描述資訊 (`info`)
 
-This section is for displaying, it doesn't affect the calculation.
+這塊區域只是為了顯示，不會影響計算。
 
-- `name`: Player name.
-- `job`: Player job.
-- `level`: Player level.
+- `name`: 玩家名稱。
+- `job`: 玩家職業。
+- `level`: 玩家等級。
 
-### Ability (`ability`)
+### 能力值 (`ability`)
 
-#### Base (`base`)
+#### 能力值 (`base`)
 
-- `primary_stat`: Base primary stat, the first value in the parentheses.
-- `secondary_stat`: Base secondary stat, the first value in the parentheses.
-- `critical_rate`: Base critical rate, 5% for everyone (Just write `5`, don't include "%" though).
-- `min_critical_damage`: Base min critical damage, 20% for everyone (I'm not sure about this).
-- `max_critical_damage`: Base max critical damage, 50% for everyone (I'm not sure about this).
+- `primary_stat`: 基礎主屬，括號內第一個數值。
+- `secondary_stat`: 基礎副屬，括號內第一個數值。
+- `critical_rate`: 基礎爆擊率，每個人一開始 5% (直接寫 `5`，不要包含 "%")。
+- `min_critical_damage`: 基礎最小爆擊傷害，每個人一開始 20% (我不太確定)。
+- `max_critical_damage`: 基礎最大爆擊傷害，每個人一開始 50% (我不太確定)。
 
-#### Weapon (`weapon`)
+#### 武器 (`weapon`)
 
-- `multiplier`: Weapon multiplier, you can google this, it's different for every weapon type.
-- `attack_speed`: Weapon attack speed, you can use battle statistics system to find out this value. It's a fixed value for some skills.
+- `multiplier`: 武器參數，可以 google 找找看，每個武器類型都有不同的數值。
+- `attack_speed`: 武器攻擊速度，你可以用戰鬥分析系統找出這個數值。有些技能會有固定的攻擊速度。
 
-#### Inner Ability (`inner_ability`)
+#### 內在潛能 (`inner_ability`)
 
-- `damage_conversion`: Damage conversion from other stats, sorry I'm not too sure about what it is, it's shown in the formula from StrategyWiki, so I just include this in case it's really used. If you are not sure too, just write `0`.
+- `damage_conversion`: 從其他屬性的傷害轉換，抱歉我不太確定這個是什麼，他出現在 StrategyWiki 的公式上，所以我就把他包含進來了以免真的有用。如果你不太確定，直接寫 `0`。
 
-#### Character Card (`character_card`)
+#### 角色卡 (`character_card`)
 
-- `bonus_damage`: Bonus damage per level from character cards. I'm also not too sure whether if I use it correctly in the calculator. Write `0` if you are not sure what it is.
+- `bonus_damage`: 增加的每等級追加傷害。我也不太確定我是否使用正確。寫 `0` 如果你也不太確定。
 
-#### Hyper Stat (`hyper_stat`)
+#### 極限屬性 (`hyper_stat`)
 
-Refer to [Basic Stats](#basic-stats) section for more details.
+參考 [基礎數值](#基礎數值)。
 
-#### Trait (`trait`)
+#### 性向 (`trait`)
 
-- `ignore_defense_pct`: This one comes from ambition.
-- `ignore_resistance_pct`: This one comes from insight.
+- `ignore_defense_pct`: 無視防禦%，從領導力而來。
+- `ignore_resistance_pct`: 屬性耐性無視%，從洞察力而來。
 
-### Equipment Size (`equipment_size`)
+### 裝備欄大小 (`equipment_size`)
 
-If your pendant has only 1 slot available, set `pendant` to 1, otherwise, set to 2. For example:
+如果你的墜飾欄只有一個可以使用，設定 `pendant` 為 `1`，反之設定成 `2`，例如:
 
 ```
     "equipment_size": {
@@ -76,72 +77,72 @@ If your pendant has only 1 slot available, set `pendant` to 1, otherwise, set to
     }
 ```
 
-### Equipment (`equipment`)
+### 裝備 (`equipment`)
 
-The available equipment keywords are in the code, see `ITEM_KEYWORD`. Some equipment categories have more than 1 slot, see `MAX_EQUIP_SIZE` in the code, if the keyword appears in `MAX_EQUIP_SIZE`, it means there is more than 1 slot, e.g., ring, pendant, totem, cash_ring, pet, in this case, you need to include those multiple equips in an array. Otherwise, write an object directly. See the following examples:
+可用的裝備關鍵字在程式碼中，詳看 `ITEM_KEYWORD`。某些裝備分類有超過兩個以上的可使用欄位，詳看 `MAX_EQUIP_SIZE`，如果關鍵字出現在 `MAX_EQUIP_SIZE`，代表有兩個以上的可用欄位，例如戒指、墜飾、圖騰、現金戒指、寵物，如果是這些裝備分類，你需要將多個裝備包含在一個陣列裡面，反之則直接寫一個物件。看以下的範例:
 
-Ring has 4 slots available, so include 4 distinct equips in an array:
+戒指有 4 個可用的欄位，所以將 4 個不同的戒指包含在一個陣列:
 
 ```
 "ring": [
     {
-        "name": "Ring 1",
+        "name": "戒指 1",
         ...
     },
     {
-        "name": "Ring 2",
+        "name": "戒指 2",
         ...
     },
     {
-        "name": "Ring 3",
+        "name": "戒指 3",
         ...
     },
     {
-        "name": "Ring 4",
+        "name": "戒指 4",
         ...
     }
 ]
 ```
 
-Weapon has only 1 slot available, so write an equip directly:
+武器只有一個可用欄位，所以直接寫一個裝備:
 
 ```
 "weapon": {
-    "name": "Wooden Baseball Bat",
+    "name": "木球棍,
     ...
 }
 ```
 
-Properties:
+JSON 關鍵字:
 
-- `name`: Equipment name.
-- `set`: The equip set name, e.g. `Boss Accessory Set`, `Root Abyss Set`, ..., if specifying, need to also specify the stats of the set. Otherwise, omit this property or set the value to `null`.
-- `type`: (Only available in `clothes`) Either `top` or `overall`.
+- `name`: 裝備名稱。
+- `set`: 裝備套裝效果，例如 `首領飾品組`, `根源深淵組`, ..., 如果有指定，必須也要在[套裝效果](#套裝效果-set)指定套裝效果的能力值。反之，可以忽略這個關鍵字或是將數值設成 `null`。
+- `type`: (只有在 `clothes` 出現) `top` (上衣) 或 `overall` (套服).
 
-You can safely omit some properties if they are zeroes or not used. For example, the properties in player file are fewer than in alternates file.
+如果一些數值是 0 或是沒有用到，你可以安全地忽略他們。例如說，玩家 (player) 檔案中的關鍵字就比替換裝備 (alternates) 中來的少。
 
-If the equip slot is empty, you can write an empty object or array, for example:
+如果一個裝備欄是空的，你可以寫一個空物件或空陣列，例如:
 
-If I wear an overall so that the pants slot is not available, write an empty object:
+如果我穿了一個套服導致褲子的欄位無法使用，在褲子關鍵字寫一個空物件:
 
 ```
 "pants": {
 }
 ```
 
-If I don't have any pets, write an empty array (since pet has 3 slots available):
+如果我沒有任何寵物，在寵物關鍵字寫一個空陣列 (因為寵物有 3 個可用欄位):
 
 ```
 "pet": [
 ]
 ```
 
-### Set Effect (`set`)
+### 套裝效果 (`set`)
 
-Write the set effects here. It's an object containing set names, for each set name, write the number of equips you wear and the according set effect. For example, the following "Superior Gollux Set" gives you 35 attack bonus when you wear 3 superior Gollux equips.
+這是一個物件包含著多個套裝效果名稱，每個套裝效果名稱內，寫穿幾件裝備會達到什麼對應的效果。例如，以下的 "優良巨木靈組" 當你穿三件頂級培羅德裝備會給予 35 的增加攻擊力。
 
 ```
-"Superior Gollux Set": {
+"優良巨木靈組": {
     "2": {
         "primary_stat": 20,
         "secondary_stat": 20
@@ -156,31 +157,31 @@ Write the set effects here. It's an object containing set names, for each set na
 }
 ```
 
-### Skill (`skill`)
+### 技能 (`skill`)
 
-- `mastery`: It can be increased by some skills. If you don't know how to calculate it, don't worry, just divide the max shown damage by min shown damage and write the approximate result in percentage, e.g. 85, usually the result is multiple of 5 when you have all the skills maximized.
-- `maple_warrior`: The stat percentage bonus given by maple warrior skill in percentage, e.g. 15 when you get the skill level to 30.
-- `active_damage_pct`: The active skill damage in percentage. Choose the skill you mostly use against a monster, and see the skill description to know how many damage percentage it deals. Some additional skills may give bonus damage percentage to your active skill.
-- `active_attack_count`: How many strikes a single active skill can make, i.e., how many lines of number displayed when you attack a monster by pressing the skill once. If it's not a fixed number, write the average value.
-- `blessing`: The stats given by either "Blessing of the Fairy" or "Empress's Blessing" skill, choose the one with higher stats.
-- `alliance_will` The stats given by "Will of the Alliance" skill.
-- `link`: The stats given by link skills.
-- `permanent`: The permanent stats given by other skills.
-- `buff`: The stats given by buff skills, you may want to include those skills which have higher duration and are more common, not the sporadic ones.
+- `mastery`: 熟練度，可以透過某些技能增加。如果你不確定怎麼計算也別擔心，將最大表功除以最小表功得到一個差不多的數值，例如 `85`，通常來說當技能都點滿時這個數值是 5 的倍數。
+- `maple_warrior`: 楓葉祝福技能增加的全屬%，例如 30 等的楓葉祝福會給予 `15` 的主屬%。
+- `active_damage_pct`: 主動攻擊技能傷害%。選擇你最常用的打怪技能，並且看技能描述可以知道技能給予多少傷害%。有些其他技能也會再增加傷害%。
+- `active_attack_count`: 每一個攻擊的傷害次數，即是施放一次攻擊會顯示多少行傷害數字。如果數字不固定，寫平均的數字。
+- `blessing`: "精靈的祝福" 或 "女皇的祝福" 技能給予的能力值，選擇能力值高的那一個。
+- `alliance_will` "聯盟的意志" 技能給予的能力值.
+- `link`: 連結技能給予的能力值。
+- `permanent`: 其他技能增加的永久能力值。
+- `buff`: 有時效的技能(BUFF)給予的能力值，通常你會想選擇時效較久的、常見的技能，不要選偶發的技能。
 
-### Miscellaneous (`misc`)
+### 其他 (`misc`)
 
-- `ammunition`: The stats given by ammunition, e.g. arrow, bullet, throwing star.
-- `title`: The stats given by title.
-- `monster_familiar`: The stats given by monster familiar.
-- `bits`: The stats given by bits.
+- `ammunition`: 彈藥給宇的能力值，例如箭、子彈、標。
+- `title`: 稱號給宇的能力值。
+- `monster_familiar`: 萌獸給予的能力值。
+- `bits`: 拼圖給予的能力值。
 
 ## 怪物 (monster)
 
-- `type`: Either `normal`, `boss`.
-- `ability.hp`: Monster HP. Search online to find out.
-- `ability.defense`: Monster defense. Sometimes called PDR. Search online to find out.
-- `ability.resistance`: Monster resistance. If you are not sure about what it is, write `0`.
+- `type`: 屬性，`normal` (一般怪物) 或 `boss` (BOSS怪物)。
+- `ability.hp`: 怪物血量。上網找資料查出。
+- `ability.defense`: 怪物物理減傷。上網找資料查出。
+- `ability.resistance`: 怪物抵抗，如果你不確定這是什麼，寫 `0`。
 
 ## 替換裝備 (alternates)
 
@@ -258,6 +259,10 @@ Write the scroll bonus stats here. It's an object containing scroll names, for e
 }
 ```
 
+## 中英對照表
+
+TODO
+
 ---
 
-If there is anything missing or changed in the future, you can add things in JSON file and modify `ITEM_KEYWORD`, `MAX_EQUIP_SIZE`, `STAT_KEYWORDS` in the code.
+如果有東西遺漏或未來被修改的話，你可以增加資訊在 JSON 檔案，並且修改程式碼中的 `ITEM_KEYWORD`, `MAX_EQUIP_SIZE`, `STAT_KEYWORDS`。
