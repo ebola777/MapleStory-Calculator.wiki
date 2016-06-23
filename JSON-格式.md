@@ -300,7 +300,7 @@ JSON 關鍵字:
 
 ### 無潛能 (`alternates_no_potentials.json`)
 
-為 `alternates_low_stars.json` 和 `alternates_high_stars.json` 的模板，不含潛能。
+為 `alternates_low_stars.json`、`alternates_high_stars.json`、`alternates_ultimate.json` 的模板，不含潛能。
 
 ### 無潛能輕量化 (`alternates_small.json`)
 
