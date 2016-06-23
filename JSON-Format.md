@@ -258,6 +258,58 @@ Write the scroll bonus stats here. It's an object containing scroll names, for e
 }
 ```
 
+## JSON Files Explanation
+
+### The File to Be Calculated (`alternates.json`)
+
+Same as `alternates_high_stars.json`.
+
+### Small Changes (`alternates_changes.json`)
+
+This file contains the the equips you may want to replace, set the variable `remove_orig_equips` to `False` in the code, indicating that it doesn't remove the original equips, the results will be what equips would be replaced with the new ones.
+
+### High Stars (`alternates_high_stars.json`)
+
+This files contains the possible best equips. For potentials:
+
+- Normal equips: 30% primary stat.
+- Weapons: 13% (151up), 12% (71up) attack, 40% boss damage, 40% ignore DEF.
+- Gloves: 16% (151up), 15% (71up) min and max critical damage.
+- Emblem: 12% attack, 40% ignore DEF, 40% ignore DEF.
+- Sub weapon: 12% attack, 40% boss damage, 40% ignore DEF.
+
+No additional potentials. Use the best scrolls. Non-superior equips enchanted to 20 stars. Superior equips enchanted to 10 stars. Apply 1 hammers.
+
+### Low Stars (`alternates_low_stars.json`)
+
+This files contains the possible best equips. For potentials:
+
+- Normal equips: 30% primary stat.
+- Weapons: 13% (151up), 12% (71up) attack, 40% boss damage, 40% ignore DEF.
+- Gloves: 16% (151up), 15% (71up) min and max critical damage.
+- Emblem: 12% attack, 40% ignore DEF, 40% ignore DEF.
+- Sub weapon: 12% attack, 40% boss damage, 40% ignore DEF.
+
+No additional potentials. Use the best scrolls. Non-superior equips enchanted to 11 stars. Superior equips enchanted to 7 stars. Apply 1 hammers.
+
+### No Potentials (`alternates_no_potentials.json`)
+
+The template of `alternates_low_stars.json`, `alternates_high_stars.json`, and `alternates_ultimate.json`, the equips in this file don't have any potentials.
+
+### No Potentials Lite (`alternates_small.json`)
+
+Simplified version of `alternates_no_potentials.json`, reduce the number of equips, for debugging.
+
+### Highest Stars and Ultimate (`alternates_ultimate.json`)
+
+- Normal equips: 39% (151up), 36% (71up) primary stat.
+- Weapons: 13% (151up), 12% (71up) attack, 40% boss damage, 40% ignore DEF.
+- Gloves: 16% (151up), 15% (71up) min and max critical damage, 13% (151up), 12% (71up) primary stat.
+- Emblem: 12% attack, 40% ignore DEF, 40% ignore DEF.
+- Sub weapon: 12% attack, 40% boss damage, 40% ignore DEF.
+
+No additional potentials. Use the best scrolls. Non-superior equips enchanted to 25 stars. Superior equips enchanted to 15 stars. Apply 6 hammers.
+
 ---
 
 If there is anything missing or changed in the future, you can add things in JSON file and modify `ITEM_KEYWORD`, `MAX_EQUIP_SIZE`, `STAT_KEYWORDS` in the code.
