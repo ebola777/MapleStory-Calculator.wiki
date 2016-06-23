@@ -234,7 +234,7 @@ Properties:
 
 - `name`: Equipment name.
 - `type`: (Only available in `clothes`) Either `top` or `overall`.
-- `category`: Either `weapon`, `armor`, `accessory`, if you don't know what it is, write `accessory`, e.g. heart.
+- `category`: Either `weapon`, `armor`, `accessory`, if the equipment doesn't belong to either one, write `accessory`, e.g. heart doesn't have a category.
 - `superior`: Whether or not the equip is superior, e.g. `true` for Tyrant equips.
 - `required_level`: Required level to equip.
 - `set`: The equip set name, e.g. `Boss Accessory Set`, `Root Abyss Set`, ..., if specifying, need to also specify the stats of the set. Otherwise, omit this property or set the value to `null`.
