@@ -19,7 +19,7 @@ MapleStory Calculator calculates the best equipment set for the player. It is wr
 ![2-open_jupyter_and_select](https://raw.githubusercontent.com/ebola777/MapleStory-Calculator/master/tutorials/2-open_jupyter_and_select.png)
 5. Click `maplestory_calculator.ipynb`.
 ![3-click_the_ipynb_file](https://raw.githubusercontent.com/ebola777/MapleStory-Calculator/master/tutorials/3-click_the_ipynb_file.png)
-6. Prepare `player.json`, `monster.json`, `alternates.json` for calculations.
+6. Prepare `player.json`, `monster.json`, `alternates.json` for calculations (See [JSON Format](https://github.com/ebola777/MapleStory-Calculator/wiki/JSON-Format) for tutorials).
 7. From the menu, click "Cell > Run All"
 
     **NOTE** Every time after you modify the JSON data, go back to step 7 and run all the cells again.
