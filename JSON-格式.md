@@ -180,7 +180,7 @@ JSON 關鍵字:
 
 - `type`: 屬性，`normal` (一般怪物) 或 `boss` (BOSS怪物)。
 - `ability.hp`: 怪物血量。上網找資料查出。
-- `ability.defense`: 怪物物理減傷。上網找資料查出。
+- `ability.defense`: 怪物防禦，或稱為減傷。上網找資料查出。
 - `ability.resistance`: 怪物抵抗，如果你不確定這是什麼，寫 `0`。
 
 ## 替換裝備 (alternates)
