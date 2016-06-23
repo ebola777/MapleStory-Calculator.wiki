@@ -115,8 +115,8 @@ Weapon has only 1 slot available, so write an equip directly:
 JSON Properties:
 
 - `name`: Equipment name.
-- `set`: The equip set name, e.g. `Boss Accessory Set`, `Root Abyss Set`, ..., if specifying, need to also specify the stats of the set in [Set Effect](#set-effect-set) section. Otherwise, omit this property or set the value to `null`.
 - `type`: (Only available in `clothes`) Either `top` or `overall`.
+- `set`: The equip set name, e.g. `Boss Accessory Set`, `Root Abyss Set`, ..., if specifying, need to also specify the stats of the set in [Set Effect](#set-effect-set) section. Otherwise, omit this property or set the value to `null`.
 
 You can safely omit some properties if they are zeroes or not used. For example, the properties in player file are fewer than in alternates file.
 
