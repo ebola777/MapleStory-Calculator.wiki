@@ -117,7 +117,7 @@ JSON 關鍵字:
 
 - `name`: 裝備名稱。
 - `set`: 裝備套裝效果，例如 `首領飾品組`, `根源深淵組`, ..., 如果有指定，必須也要在[套裝效果](#套裝效果-set)指定套裝效果的能力值。反之，可以忽略這個關鍵字或是將數值設成 `null`。
-- `type`: (只有在 `clothes` 出現) `top` (上衣) 或 `overall` (套服).
+- `type`: (只有在 `clothes` 出現) `top` (上衣) 或 `overall` (套服)。
 
 如果一些數值是 0 或是沒有用到，你可以安全地忽略他們。例如說，玩家 (player) 檔案中的關鍵字就比替換裝備 (alternates) 中來的少。
 
@@ -139,7 +139,7 @@ JSON 關鍵字:
 
 ### 套裝效果 (`set`)
 
-這是一個物件包含著多個套裝效果名稱，每個套裝效果名稱內，寫穿幾件裝備會達到什麼對應的效果。例如，以下的 "優良巨木靈組" 當你穿三件頂級培羅德裝備會給予 35 的增加攻擊力。
+將套裝效果增加的能力值寫在這。這是一個物件包含著多個套裝效果名稱，每個套裝效果名稱內，寫穿幾件裝備會達到什麼對應的效果。例如，以下的 "優良巨木靈組" 當你穿三件頂級培羅德裝備會給予 35 的增加攻擊力。
 
 ```
 "優良巨木靈組": {
@@ -185,22 +185,22 @@ JSON 關鍵字:
 
 ## 替換裝備 (alternates)
 
-The alternates JSON file contains everything about alternate equipment.
+替換裝備 JSON 檔案包含了所有可替換的裝備。
 
-### Info (`info`)
+### 描述資訊 (`info`)
 
-This section is for displaying, it doesn't affect the calculation.
+這塊區域只是為了顯示，不會影響計算。
 
-- `description`: Write neat description about this file.
+- `description`: 簡潔地描述這個檔案。
 
-### Equipment Alternates (`equipment_alternates`)
+### 裝備替換列表 (`equipment_alternates`)
 
-It is different from the player file `equipment`, for every equipment category, include an array of alternate equipment. There is no limitation of how many equipment you can include, e.g. if the equipment has 4 slots available, you can include any number of alternate equipment, including 0. For example, the following two alternate equipment are both valid:
+這邊不同於玩家的裝備區塊，每一個裝備分類都要包含一個陣列，陣列裡面包含了該分類的替換裝備。這邊沒有限制多少替換裝備，例如某個裝備分類有 4 個可用的欄位，你可以包含任何數量的替換裝備，包含 0 個。例如說，接下來的兩個替換裝備 JSON 片段都是合法的:
 
 ```
 "ring": [
     {
-        "name": "Ring 1",
+        "name": "戒指 1",
         ...
     }
 ]
@@ -209,52 +209,52 @@ It is different from the player file `equipment`, for every equipment category, 
 ```
 "ring": [
     {
-        "name": "Ring 1",
+        "name": "戒指 1",
         ...
     },
     {
-        "name": "Ring 2",
+        "name": "戒指 2",
         ...
     },
     {
-        "name": "Ring 3",
+        "name": "戒指 3",
         ...
     },
     {
-        "name": "Ring 4",
+        "name": "戒指 4",
         ...
     },
     {
-        "name": "Ring 5",
+        "name": "戒指 5",
         ...
     }
 ]
 ```
 
-Properties:
+JSON 關鍵字:
 
-- `name`: Equipment name.
-- `type`: (Only available in `clothes`) Either `top` or `overall`.
-- `category`: Either `weapon`, `armor`, `accessory`, if you don't know what it is, write `accessory`, e.g. heart.
-- `superior`: Whether or not the equip is superior, e.g. `true` for Tyrant equips.
-- `required_level`: Required level to equip.
-- `set`: The equip set name, e.g. `Boss Accessory Set`, `Root Abyss Set`, ..., if specifying, need to also specify the stats of the set. Otherwise, omit this property or set the value to `null`.
-- `upgrades_available`: The number of upgrades available, i.e. how many scrolls can you used on it. Used for checking if the number of upgrades used are valid.
-- `enchants_available`: The number of enchants available, i.e. the number of stars displayed on top of the equip window. Used for checking if the number of enchants used are valid.
-- `scroll_available`: The scroll name used for upgrading, if specifying, need to also specify the stats of the scroll.
-- `upgrades_use`: The number of upgrades used, cannot be larger than `upgrades_available`.
-- `enchants_use`: The number of enchants used, cannot be larger than `enchants_available`.
+- `name`: 裝備名稱。
+- `type`: (只有在 `clothes` 出現) `top` (上衣) 或 `overall` (套服)。
+- `category`: 裝備分類，`weapon` (武器) 或 `armor` (防具) 或 `accessory` (飾品)，如果無法分類，寫 `accessory`，例如心臟就無法分類。
+- `superior`: 是否是尊貴裝備，例如塔蘭特系列寫 `true`，一般裝備寫 `false`。
+- `required_level`: 裝備所需等級。
+- `set`: 裝備套裝效果，例如 `首領飾品組`, `根源深淵組`, ..., 如果有指定，必須也要在[套裝效果](#套裝效果-set)指定套裝效果的能力值。反之，可以忽略這個關鍵字或是將數值設成 `null`。
+- `upgrades_available`: 可使用最大卷軸次數，即是可以衝多少卷軸。用來檢查 `upgrades_use` 合法性。
+- `enchants_available`: 可使用最大強化次數，即是裝備顯示最上面星星的數量。用來檢查 `enchants_use` 合法性。
+- `scroll_available`: 使用的卷軸，如果有指定，必須也要在[卷軸](#卷軸-scroll)指定捲軸的能力值。反之，可以忽略這個關鍵字或是將數值設成 `null`。
+- `upgrades_use`: 使用的卷軸次數，不可以比 `upgrades_available` 還大。
+- `enchants_use`: 使用的強化次數，不可以比 `enchants_available` 還大。
 
-#### Set Effect (`set`)
+#### 套裝效果 (`set`)
 
-Same as [player set effect](#set-effect-set)
+和[使用者套裝效果](#套裝效果-set)一樣。
 
-#### Scroll (`scroll`)
+#### 卷軸 (`scroll`)
 
-Write the scroll bonus stats here. It's an object containing scroll names, for each scroll name, write the bonus stat it gives. For example, in the following example, "Scroll for Gloves for ATT 100%" gives attack bonus 1:
+將捲軸增加的能力值寫在這。這是一個包含卷軸名稱的物件，每個捲軸名稱寫對應的增加能力值。例如，在以下的範例中，"手套攻擊卷軸100%" 給予增加攻擊力 1:
 
 ```
-"Scroll for Gloves for ATT 100%": {
+"手套攻擊卷軸100%": {
     "attack": 1
 }
 ```
