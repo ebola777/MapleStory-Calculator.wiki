@@ -79,6 +79,8 @@
 
 ### 裝備 (`equipment`)
 
+裝備關鍵字中英對照表請參考[裝備關鍵字](#裝備關鍵字)。
+
 可用的裝備關鍵字在程式碼中，詳看 `ITEM_KEYWORD`。某些裝備分類有超過兩個以上的可使用欄位，詳看 `MAX_EQUIP_SIZE`，如果關鍵字出現在 `MAX_EQUIP_SIZE`，代表有兩個以上的可用欄位，例如戒指、墜飾、圖騰、現金戒指、寵物，如果是這些裝備分類，你需要將多個裝備包含在一個陣列裡面，反之則直接寫一個物件。看以下的範例:
 
 戒指有 4 個可用的欄位，所以將 4 個不同的戒指包含在一個陣列:
@@ -261,6 +263,46 @@ JSON 關鍵字:
 
 ## 中英對照表
 
+### 裝備關鍵字
+
+| 英文 (English)  | 繁體中文 (Traditional Chinese) |
+|-----------------|--------------------------------|
+| ring            | 戒指                           |
+| pocket          | 口袋道具                       |
+| pendant         | 墜飾                           |
+| weapon          | 武器                           |
+| belt            | 腰帶                           |
+| cap             | 帽子                           |
+| fore_head       | 臉飾                           |
+| eye_acc         | 眼飾                           |
+| clothes         | 衣服                           |
+| pants           | 褲/裙                          |
+| shoes           | 鞋子                           |
+| ear_acc         | 耳環                           |
+| shoulder        | 肩膀裝飾                       |
+| gloves          | 手套                           |
+| android         | 機器人                         |
+| emblem          | 象徵 (能源、第三武)            |
+| badge           | 胸章                           |
+| medal           | 勳章                           |
+| sub_weapon      | 副手武器                       |
+| cape            | 披風                           |
+| heart           | 機器心臟                       |
+| totem           | 圖騰                           |
+| cash_ring       | 現金戒指                       |
+| cash_weapon     | 現金武器                       |
+| cash_cap        | 現金帽子                       |
+| cash_fore_head  | 現金臉飾                       |
+| cash_eye_acc    | 現金眼飾                       |
+| cash_clothes    | 現金衣服                       |
+| cash_pants      | 現金褲/裙                      |
+| cash_shoes      | 現金鞋子                       |
+| cash_ear_acc    | 現金耳飾                       |
+| cash_gloves     | 現金手套                       |
+| cash_sub_weapon | 現金副手武器                   |
+| cash_cape       | 現金披風                       |
+| pet             | 寵物                           |
+
 ### JSON 關鍵字
 
 | 英文 (English)        | 繁體中文 (Traditional Chinese) |
@@ -310,10 +352,6 @@ JSON 關鍵字:
 | type                  | 分類 (上衣或套服)              |
 | upgrades_available    | 可使用最大卷軸次數             |
 | upgrades_use          | 使用的卷軸次數                 |
-
-### 裝備關鍵字
-
-TODO
 
 ---
 
