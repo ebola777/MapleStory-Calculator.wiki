@@ -7,7 +7,7 @@
 - [怪物 (monster)](#怪物-monster)
 - [替換裝備 (alternates)](#替換裝備-alternates)
 - [中英對照表](#中英對照表)
-- [JSON檔案解釋](#JSON檔案解釋)
+- [JSON檔案解釋](#JSON-檔案解釋)
 
 ## 基礎數值
 
