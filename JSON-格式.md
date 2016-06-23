@@ -3,9 +3,9 @@
 ## 傳送門
 
 - [基礎數值](#基礎數值)
-- [玩家](#玩家-player)
-- [怪物](#怪物-monster)
-- [替換裝備](#替換裝備-alternates)
+- [玩家 (player)](#玩家-player)
+- [怪物 (monster)](#怪物-monster)
+- [替換裝備 (alternates)](#替換裝備-alternates)
 - [中英對照表](#中英對照表)
 
 ## 基礎數值
