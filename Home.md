@@ -2,6 +2,7 @@ MapleStory Calculator calculates the best equipment set for the player. It is wr
 
 ## Translations
 
+- [English Home](https://github.com/ebola777/MapleStory-Calculator/wiki)
 - [中文首頁](https://github.com/ebola777/MapleStory-Calculator/wiki/首頁)
 
 ## Resources
