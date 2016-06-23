@@ -261,7 +261,59 @@ JSON 關鍵字:
 
 ## 中英對照表
 
+### JSON 關鍵字
 
+| 英文 (English)        | 繁體中文 (Traditional Chinese) |
+|-----------------------|--------------------------------|
+| active_attack_count   | 每一個攻擊的傷害次數           |
+| active_damage_pct     | 主動攻擊技能傷害%              |
+| alliance_will         | 聯盟的意志                     |
+| ammunition            | 彈藥                           |
+| attack                | 攻擊力                         |
+| attack_pct            | 攻擊力%                        |
+| attack_speed          | 攻擊速度                       |
+| bits                  | 拼圖                           |
+| blessing              | 精靈的祝福或女皇的祝福         |
+| bonus_damage          | 增加的每等級追加傷害           |
+| boss_damage_pct       | BOSS傷害%                      |
+| buff                  | 時效技能                       |
+| category              | (裝備)分類                     |
+| critical_rate         | 爆擊率                         |
+| damage_conversion     | 其他屬性的傷害轉換             |
+| damage_pct            | 傷害%                          |
+| defense               | 防禦 (減傷)                    |
+| description           | 描述                           |
+| enchants_available    | 可使用最大強化次數             |
+| enchants_use          | 使用的強化次數                 |
+| hp                    | 血量                           |
+| ignore_defense_pct    | 無視防禦%                      |
+| ignore_resistance_pct | 屬性耐性無視%                  |
+| job                   | 職業                           |
+| level                 | 等級                           |
+| link                  | 連結(技能)                     |
+| maple_warrior         | 楓葉祝福                       |
+| mastery               | 熟練度                         |
+| max_critical_damage   | 最大爆擊傷害                   |
+| min_critical_damage   | 最小爆擊傷害                   |
+| monster_familiar      | 萌獸                           |
+| multiplier            | (武器)係數                     |
+| name                  | 名稱                           |
+| permanent             | 永久(技能)                     |
+| primary_stat          | 主屬                           |
+| required_level        | 所需等級                       |
+| resistance            | 抵抗                           |
+| scroll_available      | 可用捲軸                       |
+| secondary_stat        | 副屬                           |
+| set                   | 套裝(效果)                     |
+| superior              | 尊貴(裝備)                     |
+| title                 | 稱號                           |
+| type                  | 分類 (上衣或套服)              |
+| upgrades_available    | 可使用最大卷軸次數             |
+| upgrades_use          | 使用的卷軸次數                 |
+
+### 裝備關鍵字
+
+TODO
 
 ---
 
