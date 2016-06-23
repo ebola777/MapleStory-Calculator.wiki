@@ -163,7 +163,7 @@ Write the set effects here. It's an object containing set names, for each set na
 - `active_damage_pct`: The active skill damage in percentage. Choose the skill you mostly use against a monster, and see the skill description to know how many damage percentage it deals. Some additional skills may give bonus damage percentage to your active skill.
 - `active_attack_count`: How many strikes a single active skill can make, i.e., how many lines of number displayed when you attack a monster by pressing the skill once. If it's not a fixed number, write the average value.
 - `blessing`: The stats given by either "Blessing of the Fairy" or "Empress's Blessing" skill, choose the one with higher stats.
-- `alliance_will` The stats given by "Will of the Alliance" skill.
+- `alliance_will`: The stats given by "Will of the Alliance" skill.
 - `link`: The stats given by link skills.
 - `permanent`: The permanent stats given by other skills.
 - `buff`: The stats given by buff skills, you may want to include those skills which have higher duration and are more common, not the sporadic ones.
