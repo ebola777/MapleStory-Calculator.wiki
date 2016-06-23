@@ -25,7 +25,7 @@ MapleStory Calculator calculates the best equipment set for the player. It is wr
     **NOTE** Every time after you modify the JSON data, go back to step 7 and run all the cells again.
 
 ![4-run_all](https://raw.githubusercontent.com/ebola777/MapleStory-Calculator/master/tutorials/4-run_all.png)
-8. View the player stats, first verify the primary and secondary stats are exact with in-game stats, then verify the shown damage is close to the in-game values, finally check whether other stats are reasonable. If something is wrong, please go back to step 6 and check if the data are correct (Of course if I miss something in the code, feel free to modify it).
+8. View the player stats, first verify the primary and secondary stats are exact with in-game stats, then verify if the shown damage is close to the in-game values, finally check whether other stats are reasonable. If something is wrong, please go back to step 6 and check if the data are correct (Of course if I miss something in the code, feel free to modify it).
 ![5-view_result1](https://raw.githubusercontent.com/ebola777/MapleStory-Calculator/master/tutorials/5-view_result1.png)
 9. View the best equipment set.
 ![6-view_result2](https://raw.githubusercontent.com/ebola777/MapleStory-Calculator/master/tutorials/6-view_result2.png)
