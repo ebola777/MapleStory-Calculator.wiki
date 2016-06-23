@@ -68,7 +68,7 @@ Refer to [Basic Stats](#basic-stats) section for more details.
 
 ### Equipment Size (`equipment_size`)
 
-If your pendant has only 1 slot available, set `pendant` to 1, otherwise, set to 2. For example:
+If your pendant has only 1 slot available, set `pendant` to `1`, otherwise, set to `2`. For example:
 
 ```
     "equipment_size": {
