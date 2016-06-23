@@ -236,7 +236,7 @@ JSON 關鍵字:
 - `name`: 裝備名稱。
 - `type`: (只有在 `clothes` 出現) `top` (上衣) 或 `overall` (套服)。
 - `category`: 裝備分類，`weapon` (武器) 或 `armor` (防具) 或 `accessory` (飾品)，如果無法分類，寫 `accessory`，例如心臟就無法分類。
-- `superior`: 是否是尊貴裝備，例如塔蘭特系列寫 `true`，一般裝備寫 `false`。
+- `superior`: 是否為尊貴裝備，例如塔蘭特系列寫 `true`，一般裝備寫 `false`。
 - `required_level`: 裝備所需等級。
 - `set`: 裝備套裝效果，例如 `首領飾品組`, `根源深淵組`, ..., 如果有指定，必須也要在[套裝效果](#套裝效果-set-1)指定套裝效果的能力值。反之，可以忽略這個關鍵字或是將數值設成 `null`。
 - `upgrades_available`: 可使用最大卷軸次數，即是可以衝多少卷軸。用來檢查 `upgrades_use` 合法性。
