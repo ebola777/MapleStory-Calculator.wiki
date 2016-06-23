@@ -1,0 +1,263 @@
+# JSON 格式
+
+## 傳送門
+
+- [基礎數值](#基礎數值)
+- [玩家](#玩家)
+- [怪物](#怪物)
+- [替換裝備](#替換裝備)
+
+## 基礎數值
+
+這些數值將會被常常使用，如果出現在接下來的章節中，將會省略說明。
+
+- `primary_stat`: 增加的主屬。 每個職業都有不同主屬和副屬，會是力量(STR)、敏捷(DEX)、智力(INT)、幸運(LUK)其中任何一個。
+- `secondary_stat`: 增加的副屬。
+- `attack`: 增加的攻擊力。
+- `attack_pct`: 增加的攻擊力%。
+- `damage_pct`: 增加的傷害%。
+- `boss_damage_pct`: 增加的BOSS傷害%。
+- `ignore_defense_pct`: 增加的無視防禦%。如果裝備沒有這個數值，直接寫 `0`，但如果有多行的數值，將他們包含在一個陣列裡，例如我有 3 個無視防禦 30, 40, 40，寫 `[30, 40, 40]`，其中順序沒有關係。
+- `critical_rate`: 增加的爆擊率。
+- `min_critical_damage`: 增加的最小爆擊傷害率。
+- `max_critical_damage`: 增加的最大爆擊傷害率。
+
+## 玩家 (player)
+
+玩家 JSON 檔案包含了玩家的各式資訊: 能力值、裝備、技能等。
+
+### Info (`info`)
+
+This section is for displaying, it doesn't affect the calculation.
+
+- `name`: Player name.
+- `job`: Player job.
+- `level`: Player level.
+
+### Ability (`ability`)
+
+#### Base (`base`)
+
+- `primary_stat`: Base primary stat, the first value in the parentheses.
+- `secondary_stat`: Base secondary stat, the first value in the parentheses.
+- `critical_rate`: Base critical rate, 5% for everyone (Just write `5`, don't include "%" though).
+- `min_critical_damage`: Base min critical damage, 20% for everyone (I'm not sure about this).
+- `max_critical_damage`: Base max critical damage, 50% for everyone (I'm not sure about this).
+
+#### Weapon (`weapon`)
+
+- `multiplier`: Weapon multiplier, you can google this, it's different for every weapon type.
+- `attack_speed`: Weapon attack speed, you can use battle statistics system to find out this value. It's a fixed value for some skills.
+
+#### Inner Ability (`inner_ability`)
+
+- `damage_conversion`: Damage conversion from other stats, sorry I'm not too sure about what it is, it's shown in the formula from StrategyWiki, so I just include this in case it's really used. If you are not sure too, just write `0`.
+
+#### Character Card (`character_card`)
+
+- `bonus_damage`: Bonus damage per level from character cards. I'm also not too sure whether if I use it correctly in the calculator. Write `0` if you are not sure what it is.
+
+#### Hyper Stat (`hyper_stat`)
+
+Refer to [Basic Stats](#basic-stats) section for more details.
+
+#### Trait (`trait`)
+
+- `ignore_defense_pct`: This one comes from ambition.
+- `ignore_resistance_pct`: This one comes from insight.
+
+### Equipment Size (`equipment_size`)
+
+If your pendant has only 1 slot available, set `pendant` to 1, otherwise, set to 2. For example:
+
+```
+    "equipment_size": {
+        "pendant": 1
+    }
+```
+
+### Equipment (`equipment`)
+
+The available equipment keywords are in the code, see `ITEM_KEYWORD`. Some equipment categories have more than 1 slot, see `MAX_EQUIP_SIZE` in the code, if the keyword appears in `MAX_EQUIP_SIZE`, it means there is more than 1 slot, e.g., ring, pendant, totem, cash_ring, pet, in this case, you need to include those multiple equips in an array. Otherwise, write an object directly. See the following examples:
+
+Ring has 4 slots available, so include 4 distinct equips in an array:
+
+```
+"ring": [
+    {
+        "name": "Ring 1",
+        ...
+    },
+    {
+        "name": "Ring 2",
+        ...
+    },
+    {
+        "name": "Ring 3",
+        ...
+    },
+    {
+        "name": "Ring 4",
+        ...
+    }
+]
+```
+
+Weapon has only 1 slot available, so write an equip directly:
+
+```
+"weapon": {
+    "name": "Wooden Baseball Bat",
+    ...
+}
+```
+
+Properties:
+
+- `name`: Equipment name.
+- `set`: The equip set name, e.g. `Boss Accessory Set`, `Root Abyss Set`, ..., if specifying, need to also specify the stats of the set. Otherwise, omit this property or set the value to `null`.
+- `type`: (Only available in `clothes`) Either `top` or `overall`.
+
+You can safely omit some properties if they are zeroes or not used. For example, the properties in player file are fewer than in alternates file.
+
+If the equip slot is empty, you can write an empty object or array, for example:
+
+If I wear an overall so that the pants slot is not available, write an empty object:
+
+```
+"pants": {
+}
+```
+
+If I don't have any pets, write an empty array (since pet has 3 slots available):
+
+```
+"pet": [
+]
+```
+
+### Set Effect (`set`)
+
+Write the set effects here. It's an object containing set names, for each set name, write the number of equips you wear and the according set effect. For example, the following "Superior Gollux Set" gives you 35 attack bonus when you wear 3 superior Gollux equips.
+
+```
+"Superior Gollux Set": {
+    "2": {
+        "primary_stat": 20,
+        "secondary_stat": 20
+    },
+    "3": {
+        "attack": 35
+    },
+    "4": {
+        "boss_damage_pct": 30,
+        "ignore_defense_pct": [30]
+    }
+}
+```
+
+### Skill (`skill`)
+
+- `mastery`: It can be increased by some skills. If you don't know how to calculate it, don't worry, just divide the max shown damage by min shown damage and write the approximate result in percentage, e.g. 85, usually the result is multiple of 5 when you have all the skills maximized.
+- `maple_warrior`: The stat percentage bonus given by maple warrior skill in percentage, e.g. 15 when you get the skill level to 30.
+- `active_damage_pct`: The active skill damage in percentage. Choose the skill you mostly use against a monster, and see the skill description to know how many damage percentage it deals. Some additional skills may give bonus damage percentage to your active skill.
+- `active_attack_count`: How many strikes a single active skill can make, i.e., how many lines of number displayed when you attack a monster by pressing the skill once. If it's not a fixed number, write the average value.
+- `blessing`: The stats given by either "Blessing of the Fairy" or "Empress's Blessing" skill, choose the one with higher stats.
+- `alliance_will` The stats given by "Will of the Alliance" skill.
+- `link`: The stats given by link skills.
+- `permanent`: The permanent stats given by other skills.
+- `buff`: The stats given by buff skills, you may want to include those skills which have higher duration and are more common, not the sporadic ones.
+
+### Miscellaneous (`misc`)
+
+- `ammunition`: The stats given by ammunition, e.g. arrow, bullet, throwing star.
+- `title`: The stats given by title.
+- `monster_familiar`: The stats given by monster familiar.
+- `bits`: The stats given by bits.
+
+## 怪物 (monster)
+
+- `type`: Either `normal`, `boss`.
+- `ability.hp`: Monster HP. Search online to find out.
+- `ability.defense`: Monster defense. Sometimes called PDR. Search online to find out.
+- `ability.resistance`: Monster resistance. If you are not sure about what it is, write `0`.
+
+## 替換裝備 (alternates)
+
+The alternates JSON file contains everything about alternate equipment.
+
+### Info (`info`)
+
+This section is for displaying, it doesn't affect the calculation.
+
+- `description`: Write neat description about this file.
+
+### Equipment Alternates (`equipment_alternates`)
+
+It is different from the player file `equipment`, for every equipment category, include an array of alternate equipment. There is no limitation of how many equipment you can include, e.g. if the equipment has 4 slots available, you can include any number of alternate equipment, including 0. For example, the following two alternate equipment are both valid:
+
+```
+"ring": [
+    {
+        "name": "Ring 1",
+        ...
+    }
+]
+```
+
+```
+"ring": [
+    {
+        "name": "Ring 1",
+        ...
+    },
+    {
+        "name": "Ring 2",
+        ...
+    },
+    {
+        "name": "Ring 3",
+        ...
+    },
+    {
+        "name": "Ring 4",
+        ...
+    },
+    {
+        "name": "Ring 5",
+        ...
+    }
+]
+```
+
+Properties:
+
+- `name`: Equipment name.
+- `type`: (Only available in `clothes`) Either `top` or `overall`.
+- `category`: Either `weapon`, `armor`, `accessory`, if you don't know what it is, write `accessory`, e.g. heart.
+- `superior`: Whether or not the equip is superior, e.g. `true` for Tyrant equips.
+- `required_level`: Required level to equip.
+- `set`: The equip set name, e.g. `Boss Accessory Set`, `Root Abyss Set`, ..., if specifying, need to also specify the stats of the set. Otherwise, omit this property or set the value to `null`.
+- `upgrades_available`: The number of upgrades available, i.e. how many scrolls can you used on it. Used for checking if the number of upgrades used are valid.
+- `enchants_available`: The number of enchants available, i.e. the number of stars displayed on top of the equip window. Used for checking if the number of enchants used are valid.
+- `scroll_available`: The scroll name used for upgrading, if specifying, need to also specify the stats of the scroll.
+- `upgrades_use`: The number of upgrades used, cannot be larger than `upgrades_available`.
+- `enchants_use`: The number of enchants used, cannot be larger than `enchants_available`.
+
+#### Set Effect (`set`)
+
+Same as [player set effect](#set-effect-set)
+
+#### Scroll (`scroll`)
+
+Write the scroll bonus stats here. It's an object containing scroll names, for each scroll name, write the bonus stat it gives. For example, in the following example, "Scroll for Gloves for ATT 100%" gives attack bonus 1:
+
+```
+"Scroll for Gloves for ATT 100%": {
+    "attack": 1
+}
+```
+
+---
+
+If there is anything missing or changed in the future, you can add things in JSON file and modify `ITEM_KEYWORD`, `MAX_EQUIP_SIZE`, `STAT_KEYWORDS` in the code.
