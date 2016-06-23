@@ -235,18 +235,18 @@ Properties:
 - `name`: Equipment name.
 - `type`: (Only available in `clothes`) Either `top` or `overall`.
 - `category`: Either `weapon`, `armor`, `accessory`, if the equipment doesn't belong to either one, write `accessory`, e.g. heart doesn't have a category.
-- `superior`: Whether or not the equip is superior, e.g. `true` for Tyrant equips.
+- `superior`: Whether or not the equip is superior, e.g. `true` for Tyrant equips, `false` for other equips.
 - `required_level`: Required level to equip.
-- `set`: The equip set name, e.g. `Boss Accessory Set`, `Root Abyss Set`, ..., if specifying, need to also specify the stats of the set. Otherwise, omit this property or set the value to `null`.
+- `set`: The equip set name, e.g. `Boss Accessory Set`, `Root Abyss Set`, ..., if specifying, need to also specify the stats of the set in [Set Effect](#set-effect-set) section. Otherwise, omit this property or set the value to `null`.
 - `upgrades_available`: The number of upgrades available, i.e. how many scrolls can you used on it. Used for checking if the number of upgrades used are valid.
 - `enchants_available`: The number of enchants available, i.e. the number of stars displayed on top of the equip window. Used for checking if the number of enchants used are valid.
-- `scroll_available`: The scroll name used for upgrading, if specifying, need to also specify the stats of the scroll.
+- `scroll_available`: The scroll name used for upgrading, if specifying, need to also specify the stats in [#scroll-scroll] section. Otherwise, omit this property or set the value to `null`.
 - `upgrades_use`: The number of upgrades used, cannot be larger than `upgrades_available`.
 - `enchants_use`: The number of enchants used, cannot be larger than `enchants_available`.
 
 #### Set Effect (`set`)
 
-Same as [player set effect](#set-effect-set)
+Same as [player set effect](#set-effect-set).
 
 #### Scroll (`scroll`)
 
