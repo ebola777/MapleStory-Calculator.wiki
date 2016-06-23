@@ -355,6 +355,38 @@ JSON 關鍵字:
 | upgrades_available    | 可使用最大卷軸次數             |
 | upgrades_use          | 使用的卷軸次數                 |
 
+### 程式輸出結果關鍵字
+
+| 英文 (English)                  | 繁體中文 (Traditional Chinese) |
+|---------------------------------|--------------------------------|
+| average damage per second       | 平均傷害/每秒                  |
+| time to kill                    | 殺死所需時間                   |
+| damage                          | 傷害                           |
+| second(s)                       | 秒                             |
+| run time                        | 運算時間                       |
+| primary_stat                    | 主屬                           |
+| secondary_stat                  | 副屬                           |
+| attack                          | 攻擊力                         |
+| stat_value                      | 屬性力 = 4*主屬+1*副屬         |
+| total_damage_pct                | 總傷害%                        |
+| final_damage_boost              | 最終傷害提升                   |
+| boss_damage_pct                 | BOSS傷害%                      |
+| ignore_defense_pct              | 無視防禦%                      |
+| max_shown_damage                | 最大屬性攻擊力 (表功)          |
+| min_shown_damage                | 最小屬性攻擊力 (表功)          |
+| max_actual_damage               | 最大實際攻擊力                 |
+| min_actual_damage               | 最小實際攻擊力                 |
+| critical_rate                   | 爆擊率                         |
+| critical_damage_range           | 最小&最大爆擊傷害範圍          |
+| actual_skill_damage_max_crit    | 實際技能傷害 (有爆擊時最大)    |
+| actual_skill_damage_min_crit    | 實際技能傷害 (有爆擊時最小)    |
+| actual_skill_damage_max_no_crit | 實際技能傷害 (無爆擊時最大)    |
+| actual_skill_damage_min_no_crit | 實際技能傷害 (無爆擊時最小)    |
+| actual_skill_damage_avg_crit    | 實際技能傷害 (有爆擊時平均)    |
+| actual_skill_damage_avg_no_crit | 實際技能傷害 (無爆擊時平均)    |
+| avg_skill_damage                | 實際技能傷害 (平均)            |
+| avg_damage_per_second           | 平均傷害/每秒                  |
+
 ---
 
 如果有東西遺漏或未來被修改的話，你可以增加資訊在 JSON 檔案，並且修改程式碼中的 `ITEM_KEYWORD`, `MAX_EQUIP_SIZE`, `STAT_KEYWORDS`。
