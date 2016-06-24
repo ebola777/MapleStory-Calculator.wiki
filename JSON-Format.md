@@ -276,8 +276,8 @@ This files contains the possible best equips. For potentials:
 - Normal equips: 30% primary stat.
 - Weapons: 13% (151up), 12% (71up) attack, 40% boss damage, 40% ignore DEF.
 - Gloves: 16% (151up), 15% (71up) min and max critical damage.
-- Emblem: 12% attack, 40% ignore DEF, 40% ignore DEF.
-- Sub weapon: 12% attack, 40% boss damage, 40% ignore DEF.
+- Emblems: 12% attack, 40% ignore DEF, 40% ignore DEF.
+- Sub weapons: 12% attack, 40% boss damage, 40% ignore DEF.
 
 No additional potentials. Use the best scrolls. Non-superior equips enchanted to 20 stars. Superior equips enchanted to 10 stars. Apply 1 hammers.
 
@@ -288,8 +288,8 @@ This files contains the possible best equips. For potentials:
 - Normal equips: 30% primary stat.
 - Weapons: 13% (151up), 12% (71up) attack, 40% boss damage, 40% ignore DEF.
 - Gloves: 16% (151up), 15% (71up) min and max critical damage.
-- Emblem: 12% attack, 40% ignore DEF, 40% ignore DEF.
-- Sub weapon: 12% attack, 40% boss damage, 40% ignore DEF.
+- Emblems: 12% attack, 40% ignore DEF, 40% ignore DEF.
+- Sub weapons: 12% attack, 40% boss damage, 40% ignore DEF.
 
 No additional potentials. Use the best scrolls. Non-superior equips enchanted to 11 stars. Superior equips enchanted to 7 stars. Apply 1 hammers.
 
@@ -306,8 +306,8 @@ Simplified version of `alternates_no_potentials.json`, reduce the number of equi
 - Normal equips: 39% (151up), 36% (71up) primary stat.
 - Weapons: 13% (151up), 12% (71up) attack, 40% boss damage, 40% ignore DEF.
 - Gloves: 16% (151up), 15% (71up) min and max critical damage, 13% (151up), 12% (71up) primary stat.
-- Emblem: 12% attack, 40% ignore DEF, 40% ignore DEF.
-- Sub weapon: 12% attack, 40% boss damage, 40% ignore DEF.
+- Emblems: 12% attack, 40% ignore DEF, 40% ignore DEF.
+- Sub weapons: 12% attack, 40% boss damage, 40% ignore DEF.
 
 No additional potentials. Use the best scrolls. Non-superior equips enchanted to 25 stars. Superior equips enchanted to 15 stars. Apply 6 hammers.
 
