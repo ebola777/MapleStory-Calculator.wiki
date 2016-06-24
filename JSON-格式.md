@@ -6,8 +6,8 @@
 - [玩家 (player)](#玩家-player)
 - [怪物 (monster)](#怪物-monster)
 - [替換裝備 (alternates)](#替換裝備-alternates)
-- [中英對照表](#中英對照表)
 - [JSON檔案解釋](#json-檔案解釋)
+- [中英對照表](#中英對照表)
 
 ## 基礎數值
 
