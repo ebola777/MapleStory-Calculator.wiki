@@ -6,7 +6,7 @@
 - [Player](#player)
 - [Monster](#monster)
 - [Alternates](#alternates)
-- [JSON Files Explanation](#json-files-explanation)
+- [Sample JSON Files Explanation](#sample-json-files-explanation)
 
 ## Basic Stats
 
@@ -259,7 +259,7 @@ Write the scroll bonus stats here. It's an object containing scroll names, for e
 }
 ```
 
-## JSON Files Explanation
+## Sample JSON Files Explanation
 
 ### The File to Be Calculated (`alternates.json`)
 
