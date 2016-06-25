@@ -174,8 +174,8 @@ JSON 關鍵字:
 
 ### 其他 (`misc`)
 
-- `ammunition`: 彈藥給宇的能力值，例如箭、子彈、標。
-- `title`: 稱號給宇的能力值。
+- `ammunition`: 彈藥給予的能力值，例如箭、子彈、標。
+- `title`: 稱號給予的能力值。
 - `monster_familiar`: 萌獸給予的能力值。
 - `bits`: 拼圖給予的能力值。
 
