@@ -14,6 +14,9 @@ These stats are very common and will be used everywhere, if they are shown in th
 
 - `primary_stat`: Primary stat bonus. The primary and secondary stats are different for every job, it's one of STR, DEX, INT, LUK.
 - `secondary_stat`: Secondary stat bonus.
+- `all_stat_pct`: All stat percentage bonus.
+- `primary_stat_pct`: Primary stat percentage bonus. Do not add all stat percentage to this one.
+- `secondary_stat_pct`: Secondary stat percentage bonus. Do not add all stat percentage to this one.
 - `attack`: Attack bonus.
 - `attack_pct`: Attack percentage bonus.
 - `damage_pct`: Damage percentage bonus.
