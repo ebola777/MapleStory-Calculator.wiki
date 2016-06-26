@@ -15,6 +15,9 @@
 
 - `primary_stat`: 增加的主屬。 每個職業都有不同主屬和副屬，會是力量(STR)、敏捷(DEX)、智力(INT)、幸運(LUK)其中任何一個。
 - `secondary_stat`: 增加的副屬。
+- `all_stat_pct`: 增加的全部屬性%。
+- `primary_stat_pct`: 增加的主屬%。不要將全屬%加到這邊。
+- `secondary_stat_pct`: 增加的副屬%. 不要將全屬%加到這邊。
 - `attack`: 增加的攻擊力。
 - `attack_pct`: 增加的攻擊力%。
 - `damage_pct`: 增加的傷害%。
@@ -366,6 +369,7 @@ JSON 關鍵字:
 |-----------------------|--------------------------------|
 | active_attack_count   | 每一個攻擊的傷害次數           |
 | active_damage_pct     | 主動攻擊技能傷害%              |
+| all_stat_pct          | 全部屬性%                      |
 | alliance_will         | 聯盟的意志                     |
 | ammunition            | 彈藥                           |
 | attack                | 攻擊力                         |
@@ -399,10 +403,12 @@ JSON 關鍵字:
 | name                  | 名稱                           |
 | permanent             | 永久(技能)                     |
 | primary_stat          | 主屬                           |
+| primary_stat_pct      | 主屬%                          |
 | required_level        | 所需等級                       |
 | resistance            | 抵抗                           |
 | scroll_available      | 可用捲軸                       |
 | secondary_stat        | 副屬                           |
+| secondary_stat_pct    | 副屬%                          |
 | set                   | 套裝(效果)                     |
 | superior              | 尊貴(裝備)                     |
 | title                 | 稱號                           |
