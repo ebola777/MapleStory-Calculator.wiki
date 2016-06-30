@@ -247,7 +247,8 @@ If there are any overall equips, you must include an empty object in `pants`, ot
         "name": "Eagle Eye Warrior Armor",
         "type": "top",
         ...
-    }
+    },
+    ...
 ],
 "pants": [
     {
@@ -255,7 +256,8 @@ If there are any overall equips, you must include an empty object in `pants`, ot
         ...
     },
     {
-    }
+    },
+    ...
 ]
 ```
 
