@@ -234,6 +234,31 @@ It is different from the player file `equipment`, for every equipment category, 
 ]
 ```
 
+If there are any overall equips, you must include an empty object in `pants`, otherwise some equipment combinations would be invalid and dropped, which might lead to incorrect results. In the following example, there is one overall equip in `clothes`, so add an empty object in `pants`:
+
+```
+"clothes": [
+    {
+        "name": "AbsoLab Knight Suit",
+        "type": "overall",
+        ...
+    },
+    {
+        "name": "Eagle Eye Warrior Armor",
+        "type": "top",
+        ...
+    }
+],
+"pants": [
+    {
+        "name": "Trixter Warrior Pants",
+        ...
+    },
+    {
+    }
+]
+```
+
 JSON Properties:
 
 - `name`: Equipment name.
