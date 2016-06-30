@@ -255,9 +255,9 @@ If there are any overall equips, you must include an empty object in `pants`, ot
         "name": "Trixter Warrior Pants",
         ...
     },
-    {
-    },
     ...
+    {
+    }
 ]
 ```
 
