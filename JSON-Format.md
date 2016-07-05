@@ -181,6 +181,8 @@ Write the set effects here. It's an object containing set names, for each set na
 
 ## Monster
 
+The monster JSON file describes the target monster for simulating player attacking a monster.
+
 - `type`: Either `normal`, `boss`.
 - `ability.hp`: Monster HP. Search online to find out.
 - `ability.defense`: Monster defense. Sometimes called PDR. Search online to find out.
@@ -188,7 +190,7 @@ Write the set effects here. It's an object containing set names, for each set na
 
 ## Alternates
 
-The alternates JSON file contains everything about alternate equipment.
+The alternates JSON file contains all the alternate equipment. The program will try every combination of equips.
 
 ### Info (`info`)
 
