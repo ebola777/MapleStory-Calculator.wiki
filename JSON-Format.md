@@ -263,6 +263,8 @@ If there are any overall equips, you must include an empty object in `pants`, ot
 ]
 ```
 
+If you want to include equipment which can be equipped many, simply add them in the array, otherwise only include one, the program won't filter out duplicate equipment.
+
 JSON Properties:
 
 - `name`: Equipment name.
