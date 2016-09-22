@@ -396,6 +396,7 @@ JSON 關鍵字:
 | cash_sub_weapon | 現金副手武器                   |
 | cash_cape       | 現金披風                       |
 | pet             | 寵物                           |
+| additional      | 其他                           |
 
 ### JSON 關鍵字
 
