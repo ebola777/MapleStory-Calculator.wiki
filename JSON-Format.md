@@ -21,7 +21,7 @@ These stats are very common and will be used everywhere, if they are shown in th
 - `attack_pct`: Attack percentage bonus.
 - `damage_pct`: Damage percentage bonus.
 - `boss_damage_pct`: Boss damage percentage bonus.
-- `ignore_defense_pct`: Ignore defense percentage bonus. Sometimes called ignore PDR. If the equip has no this bonus stat, simply write `0`, but if there are multiple lines of potential, include them in an array, e.g. I have 3 lines of ignore DEF 30, 40, 40, write `[30, 40, 40]`, the order doesn't matter. The final ignore defense multiplication would be `(1 - 0.30) * (1 - 0.40) * (1 - 0.40)`.
+- `ignore_defense_pct`: Ignore defense percentage bonus. Sometimes called ignore PDR. If the equip has no this bonus stat, simply write `0`, but if there are multiple lines of potential, include them in an array, e.g. I have 3 lines of ignore DEF 30, 40, 40, write `[30, 40, 40]`, the order doesn't matter. The final ignore defense multiplication would be `(1-0.30)*(1-0.40)*(1-0.40)`.
 - `ignore_resistance_pct`: Ignore elemental resistance percentage bonus. It's seldom used.
 - `critical_rate`: Critical rate bonus.
 - `min_critical_damage`: Min critical damage percentage bonus.
