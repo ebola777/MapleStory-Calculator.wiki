@@ -23,9 +23,12 @@
 - `damage_pct`: 增加的傷害%。
 - `boss_damage_pct`: 增加的BOSS傷害%。
 - `ignore_defense_pct`: 增加的無視防禦%。如果裝備沒有這個數值，直接寫 `0`，但如果有多行的數值，將他們包含在一個陣列裡，例如我有 3 個無視防禦 30, 40, 40，寫 `[30, 40, 40]`，其中順序沒有關係。
+- `ignore_resistance_pct`: 增加的屬性耐性無視%。這個數值不常被使用。
 - `critical_rate`: 增加的爆擊率。
 - `min_critical_damage`: 增加的最小爆擊傷害。
 - `max_critical_damage`: 增加的最大爆擊傷害。
+- `final_damage_list`: 增加的最終傷害列表。如果裝備沒有這個數值，直接忽略這個欄位。如果有多個最終傷害，將他們包在陣列的陣列，例如根據這篇 WZ 檔裡面的[公式](http://forum.gamer.com.tw/Co.php?bsn=07650&sn=5968748)最終傷害有4個組成部分 `...*(1+pdr/mdr%)*(1+indiePMdR%)*(1+damage%)*(1+v/w/x/y/z%)`，如果我有[三重火力](http://maplestory.wikia.com/wiki/Rapid_Fire)技能，他給我 300 的 `damage%`，他在公式裡的第3個括號，因此寫 `[[], [], [300], []]`。如果另一個技能也給 200 的 `damage%`，寫 `[[], [], [300, 200], []]`。如果又有技能給我 50 `pdr%`，寫 `[[50], [], [300, 200], []]`。最終的乘法會是 `...*(1+0.50)*(1)*(1+3.00+2.00)*(1)`。如果你發現技能的傷害描述是 `damR%` 或 `indieDamR%`，加到 `damage_pct` 而不是此處；如果技能傷害描述是 `bdR%`，加到 `boss_damage_pct` 而不是此處。(有點進階，如果你無法了解，只要最佳裝備裡面沒有使用到這些參數，把傷害都加到 `damage_pct` 或 `boss_damage_pct` 是可以的。) 
+- `final_damage_boost`: 增加的最終傷害提升。這個數值不常被使用。
 
 ## 玩家 (player)
 
@@ -419,6 +422,8 @@ JSON 關鍵字:
 | description           | 描述                           |
 | enchants_available    | 可使用最大強化次數             |
 | enchants_use          | 使用的強化次數                 |
+| final_damage_boost    | 最終傷害提升                   |
+| final_damage_list     | 最終傷害列表                   |
 | hp                    | 血量                           |
 | ignore_defense_pct    | 無視防禦%                      |
 | ignore_resistance_pct | 屬性耐性無視%                  |
@@ -463,6 +468,7 @@ JSON 關鍵字:
 | stat_value                      | 屬性力 = 4x主屬+1x副屬         |
 | total_damage_pct                | 總傷害%                        |
 | final_damage_boost              | 最終傷害提升                   |
+| final_damage_list               | 最終傷害列表                   |
 | boss_damage_pct                 | BOSS傷害%                      |
 | ignore_defense_pct              | 無視防禦%                      |
 | max_shown_damage                | 最大屬性攻擊力 (表功)          |
