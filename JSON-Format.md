@@ -22,9 +22,12 @@ These stats are very common and will be used everywhere, if they are shown in th
 - `damage_pct`: Damage percentage bonus.
 - `boss_damage_pct`: Boss damage percentage bonus.
 - `ignore_defense_pct`: Ignore defense percentage bonus. Sometimes called ignore PDR. If the equip has no this bonus stat, simply write `0`, but if there are multiple lines of potential, include them in an array, e.g. I have 3 lines of ignore DEF 30, 40, 40, write `[30, 40, 40]`, the order doesn't matter.
+- `ignore_resistance_pct`: Ignore elemental resistance percentage bonus. It's seldom used.
 - `critical_rate`: Critical rate bonus.
 - `min_critical_damage`: Min critical damage percentage bonus.
 - `max_critical_damage`: Max critical damage percentage bonus.
+- `final_damage_list`: Final damage percentage bonus list. If the equip has no this stat, simply ignore this field. If there are multiple final damage, include them in an array of arrays, e.g. according to the [formula](http://forum.gamer.com.tw/Co.php?bsn=07650&sn=5968748) in WZ file the final damage has 4 components `...*(1+pdr/mdr%)*(1+indiePMdR%)*(1+damage%)*(1+v/w/x/y/z%)`, if I have the skill [Rapid Fire](http://maplestory.wikia.com/wiki/Rapid_Fire), it gives me 300 `damage%` which is in the third parentheses in the final damage formula, write `[[], [], [300], []]`. If another skill also gives 200 `damage%`, write `[[], [], [300, 200], []]`. And if another skill gives 50 `pdr%`, write `[[50], [], [300, 200], []]`. If you find the description of the damage is either `damR%`, `indieDamR%`, add it to `damage_pct` instead; If the description is `bdR%`, add it to `boss_damage_pct` instead. (A little advanced, if you don't understand it, it's fine to add every damage to `damage_pct` or `boss_damage_pct` if the best equipment set doesn't use these parameters.)
+- `final_damage_boost`: Final damage boost. It's seldom used.
 
 ## Player
 
