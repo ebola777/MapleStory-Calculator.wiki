@@ -190,6 +190,7 @@ JSON 關鍵字:
 怪物 JSON 檔案描述了目標怪物，為了來模擬玩家攻擊怪物。
 
 - `type`: 屬性，`normal` (一般怪物) 或 `boss` (BOSS怪物)。
+- `name`: 怪物的名稱，不影響計算。
 - `ability.hp`: 怪物血量。上網找資料查出。
 - `ability.defense`: 怪物防禦，或稱為減傷。上網找資料查出。
 - `ability.resistance`: 怪物抵抗，如果你不確定這是什麼，寫 `0`。
