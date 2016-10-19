@@ -187,6 +187,7 @@ Write the set effects here. It's an object containing set names, for each set na
 The monster JSON file describes the target monster for simulating player attacking a monster.
 
 - `type`: Either `normal`, `boss`.
+- `name`: The name of the monster, it doesn't affect calculation.
 - `ability.hp`: Monster HP. Search online to find out.
 - `ability.defense`: Monster defense. Sometimes called PDR. Search online to find out.
 - `ability.resistance`: Monster resistance. If you are not sure about what it is, write `0`.
